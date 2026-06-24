@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drohnenblicke – Professionelle Luftfotografie</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    color:#222;
+    line-height:1.7;
+}
+
+/* NAV */
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:rgba(0,0,0,0.85);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    z-index:1000;
+}
+
+nav .logo{
+    color:white;
+    font-weight:bold;
+    font-size:20px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 12px;
+    font-size:15px;
+}
+
+nav a:hover{
+    color:#00b7ff;
+}
+
+/* HERO */
+header{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+    url('Drohne_ori.png');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    padding:20px;
+}
+
+.hero h1{
+    font-size:4.5rem;
+}
+
+.hero p{
+    font-size:1.4rem;
+    max-width:800px;
+    margin:20px auto;
+}
+
+.btn{
+    display:inline-block;
+    padding:12px 28px;
+    background:#0077ff;
+    color:white;
+    text-decoration:none;
+    border-radius:6px;
+    margin-top:15px;
+}
+
+/* SECTIONS */
+section{
+    padding:90px 12%;
+}
+
+h2{
+    font-size:2.4rem;
+    margin-bottom:10px;
+    text-align:center;
+}
+
+/* UNIFIED TEXT */
+.section-text{
+    max-width:800px;
+    margin:0 auto 25px auto;
+    text-align:center;
+    font-size:18px;
+    color:#444;
+}
+
+/* ABOUT */
+.about{
+    max-width:900px;
+    margin:auto;
+    text-align:center;
+    font-size:18px;
+}
+
+/* STORY */
+.story{
+    background:#f4f4f4;
+}
+
+/* INFO */
+.info{
+    background:#fff;
+}
+
+.info p{
+    max-width:900px;
+    margin:auto;
+    text-align:center;
+}
+
+/* TECH */
+.tech{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+    margin-top:30px;
+}
+
+.box{
+    background:#f9f9f9;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.05);
+}
+
+/* GALLERY */
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:15px;
+}
+
+.gallery img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:10px;
+    transition:0.3s;
+}
+
+.gallery img:hover{
+    transform:scale(1.05);
+}
+
+/* PROJECTS */
+.projects{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    border-radius:10px;
+    padding:20px;
+    box-shadow:0 0 15px rgba(0,0,0,0.08);
+}
+
+/* LOCATIONS */
+.locations{
+    background:#f4f4f4;
+}
+
+.locations ul{
+    max-width:700px;
+    margin:auto;
+    font-size:18px;
+    list-style:none;
+    text-align:center;
+}
+
+.locations li{
+    margin:8px 0;
+}
+
+/* CONTACT */
+.contact{
+    text-align:center;
+}
+
+input, textarea{
+    width:80%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+/* IMPRESSUM */
+#impressum{
+    background:#111;
+    color:white;
+    text-align:center;
+}
+
+#impressum p{
+    max-width:800px;
+    margin:auto;
+}
+
+/* NEW FOOTER */
+.footer{
+    background:#111;
+    color:white;
+    padding:50px 12% 30px 12%;
+}
+
+.footer-container{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:40px;
+}
+
+.footer-section h3{
+    margin-bottom:15px;
+    font-size:20px;
+}
+
+.footer-section a{
+    display:block;
+    color:#ccc;
+    text-decoration:none;
+    margin:6px 0;
+    font-size:16px;
+}
+
+.footer-section a:hover{
+    color:#00b7ff;
+}
+
+.footer-section p{
+    margin:5px 0;
+    font-size:16px;
+}
+
+.socials{
+    margin-top:10px;
+}
+
+.socials a{
+    font-size:26px;
+    margin-right:12px;
+    color:white;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.socials a:hover{
+    color:#00b7ff;
+}
+
+.footer-bottom{
+    text-align:center;
+    margin-top:40px;
+    font-size:14px;
+    color:#aaa;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .hero h1{font-size:2.8rem;}
+    nav{flex-direction:column;}
+    .footer-container{flex-direction:column; text-align:center;}
+}
+
+.video-heading{
+    text-align:center;
+    font-size:2.2rem;
+    margin-top:60px;
+    margin-bottom:10px;
+}
+
+.video-text{
+    text-align:center;
+    color:#666;
+    max-width:700px;
+    margin:0 auto 30px auto;
+}
+
+.video-container{
+    width:700px;
+    max-width:90%;
+    margin-left:auto;
+    margin-right:0;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.video-container video{
+    width:100%;
+    display:block;
+    border-radius:20px;
+}
+
+.video-container{
+    width:700px;
+    max-width:90%;
+    margin:40px auto 0 auto;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+#lightbox{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.95);
+    z-index:9999;
+    justify-content:center;
+    align-items:center;
+}
+
+#lightbox img{
+    max-width:90%;
+    max-height:90%;
+}
+
+#close{
+    position:absolute;
+    top:20px;
+    right:40px;
+    color:white;
+    font-size:40px;
+    cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+    <div id="lightbox">
+    <span id="close">&times;</span>
+    <img id="lightbox-img">
+</div>
+
+<!-- NAV -->
+<nav>
+    <div class="logo">Drohnenblicke</div>
+    <div>
+        <a href="#about">Über mich</a>
+        <a href="#story">Story</a>
+        <a href="#info">Drohnen</a>
+        <a href="#galerie">Galerie</a>
+        <a href="#projekte">Projekte</a>
+        <a href="#locations">Orte</a>
+        <a href="#kontakt">Kontakt</a>
+        <a href="#impressum">Impressum</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<header>
+    <div class="hero">
+        <h1>Drohnenphotographie 4K</h1>
+        <p>
+            Ich fange die Welt aus der Luft ein – Berge, Seen, Städte und Natur
+            aus Perspektiven, die sonst niemand sieht.
+        </p>
+        <a class="btn" href="#galerie">Zur Galerie</a>
+    </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2>Über mich</h2>
+    <p class="section-text">
+        Ich bin leidenschaftlicher Hobby-Fotograf(Drohnenfotograf) aus Österreich.
+        Meine Reise begann mit einfachen Landschaftsfotos, doch schnell wurde
+        daraus eine Leidenschaft für Luftaufnahmen.
+    </p>
+</section>
+
+<!-- STORY -->
+<section id="story" class="story">
+    <h2>Meine Geschichte</h2>
+    <p class="section-text">
+        Angefangen hat alles mit einer kleinen Einsteiger‑Drohne und der Neugier, die Welt von oben zu sehen. 
+        Schon nach den ersten Flügen war ich fasziniert davon, wie anders Landschaften aus der Luft wirken. 
+        Mit der Zeit wurden spontane Aufnahmen zu geplanten Touren in die Alpen, an Seen und in Städte.
+
+        Die Drohnenfotografie wurde für mich ein Ausgleich zum Alltag – ein Moment der Ruhe, während die Drohne 
+        steigt und neue Perspektiven sichtbar werden. Heute ist es mehr als ein Hobby: Es ist meine Art, besondere 
+        Momente und Blickwinkel festzuhalten und mit anderen zu teilen.
+    </p>
+</section>
+
+<!-- INFO -->
+<section id="info">
+    <h2>Drohnenfotografie</h2>
+    <p class="section-text">
+        Licht, Wetter und Höhe sind entscheidend für gute Luftaufnahmen. 
+        In verwendung war die DJI Mini 3 und die Geprc Vaper D5, die mit ihrer 4K-Kamera und stabiler Flugtechnik beeindruckende Ergebnisse liefert.
+    </p>
+
+    <div class="tech">
+        <div class="box">
+            <h3>Licht</h3>
+            <p>Goldene Stunde für warme Farben.</p>
+        </div>
+        <div class="box">
+            <h3>Höhe</h3>
+            <p>Verändert die komplette Bildwirkung.</p>
+        </div>
+        <div class="box">
+            <h3>Wetter</h3>
+            <p>Erzeugt Stimmung und Drama.</p>
+        </div>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section id="galerie">
+    <h2>Galerie</h2>
+    <p class="section-text">
+        Eine Sammlung meiner besten Luftaufnahmen aus verschiedenen Regionen, Lichtstimmungen und Jahreszeiten.
+    </p>
+
+    <div class="gallery">
+        <img src=DJI_0091.JPG>
+        <img src=DJI_0103.JPG>
+        <img src=DJI_0097.JPG>
+        <img src=DJI_0149.JPG>
+        <img src=DJI_Screenshot.png>
+        <img src=DJI_0172.JPG>
+    </div>
+
+</div>
+
+<!--Video-->
+<!-- 1 -->
+<h2 class="video-heading">Luftaufnahmen in Bewegung</h2>
+
+    <p class="video-text">
+    Erlebe beeindruckende Perspektiven aus der Luft in hochauflösender 4K-Qualität. Weitere Videos bzw. Fotos findest du auf unserem <a href="https://www.instagram.com/austrianskyview" target="_blank">Instagram-Kanal</a> oder <a href="https://www.tiktok.com/@austrianskyview" target="_blank">TikTok-Kanal</a>.
+
+    <div class="video-container">
+    <video width="700" controls poster="DJI_Screenshot.png">
+        <source src="DJI_0100.MP4" type="video/mp4">
+    </video>
+    </div>
+
+</section>
+
+<!-- 2 -->
+    <div class="video-container">
+    <video width="700" controls poster="DJI_Screenshot.png">
+        <source src="DJI_157.MP4" type="video/mp4">
+    </video>
+    </div>
+
+<!-- 3 -->
+    <div class="video-container">
+    <video width="700" controls poster="DJI_Screenshot.png">
+        <source src="Vaper D5_1.mp4" type="video/mp4">
+    </video>
+    </div>
+
+<!-- PROJEKTE -->
+<section id="projekte">
+    <h2>Projekte</h2>
+    <p class="section-text">
+        Ausgewählte Fotoprojekte – von alpinen Landschaften bis hin zu modernen Stadtperspektiven aus der Luft.
+    </p>
+
+    <div class="projects">
+        <div class="card">
+            <h3>Alpen Expedition</h3>
+            <p>Luftaufnahmen der Berge.</p>
+        </div>
+
+        <div class="card">
+            <h3>Seenlandschaften</h3>
+            <p>Ruhige Naturaufnahmen.</p>
+        </div>
+
+        <div class="card">
+            <h3>Städte</h3>
+            <p>Moderne Perspektiven.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ORTE -->
+<section id="locations" class="locations">
+    <h2>Lieblingsorte</h2>
+    <p class="section-text">
+        Orte, die mich immer wieder inspirieren und ideale Bedingungen für einzigartige Drohnenaufnahmen bieten.
+    </p>
+
+    <ul>
+        <li>🏔  Alpen</li>
+        <li>🌊  Seen</li>
+        <li>🌲  Wälder</li>
+        <li>🏙  Städte</li>
+    </ul>
+</section>
+
+<!-- KONTAKT -->
+<section id="kontakt">
+    <h2>Kontakt</h2>
+    <p class="section-text">
+        Ich freue mich über Anfragen, Kooperationen oder den Austausch rund um Luftfotografie.
+    </p>
+
+    <form action="https://formspree.io/f/xpzgkqyo" method="POST">
+        <input type="text" name="name" placeholder="Name" required>
+        <input type="email" name="email" placeholder="E-Mail" required>
+        <textarea name="message" rows="5" placeholder="Nachricht" required></textarea>
+
+        <button type="submit" class="btn">Abschicken</button>
+    </form>
+</section>
+
+    </a>
+</section>
+
+<!-- IMPRESSUM -->
+<section id="impressum">
+    <h2>Impressum</h2>
+    <p>
+        Name: Manuel Entner / Niklas Scharner<br>
+        E-Mail: info-photography@gmx.at<br><br>
+        Verantwortlich für den Inhalt: ENTNER Manuel / SCHARNER Niklas<br>
+    </p>
+</section>
+
+<!-- NEW FOOTER -->
+<footer class="footer">
+    <div class="footer-container">
+
+        <div class="footer-section">
+            <h3>Unternehmen</h3>
+            <a href="#about">Über mich</a>
+            <a href="#story">Story</a>
+            <a href="#impressum">Impressum</a>
+        </div>
+
+        <div class="footer-section">
+            <h3>Kontakt</h3>
+            <p>📞 +43 6704070828</p>
+            <p>📞 +43 6763706499</p>
+            <a href="#kontakt">Social Media:</a>
+
+           <div class="socials">
+
+
+    <a href="https://instagram.com/austrianskyview" target="_blank" aria-label="Instagram">
+        <!-- Instagram SVG -->
+        <svg viewBox="0 0 24 24" width="28" height="28">
+            <path fill="currentColor" d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9A5.5 5.5 0 0 1 16.5 22h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9z"/>
+            <path fill="currentColor" d="M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>
+            <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>
+        </svg>
+    </a>
+
+    <a href="https://tiktok.com/@austrianskyview" target="_blank" aria-label="TikTok">
+        <!-- TikTok SVG -->
+        <svg viewBox="0 0 24 24" width="28" height="28">
+            <path fill="currentColor" d="M14 3v10.2a4.2 4.2 0 1 1-3-4V6a7 7 0 1 0 7 7V9.5a9 9 0 0 0 3 1V7.2c-1.7-.1-3.3-1-4-2.2-.5-.8-.8-1.7-1-2z"/>
+        </svg>
+    </a>
+
+
+
+</div>
+        </div>
+
+    </div>
+
+    <p class="footer-bottom">© 2026 Drohnenblicke – Professionelle Luftfotografie</p>
+</footer>
+
+</body>
+</html>
